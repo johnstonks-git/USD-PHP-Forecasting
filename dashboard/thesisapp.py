@@ -67,16 +67,16 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 
 /* ── Metric cards ── */
 [data-testid="stMetric"] {
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
+    background: #1e293b;
+    border: 1.5px solid #334155;
     border-radius: 12px;
     padding: 16px 20px;
-    box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
 }
 [data-testid="stMetricLabel"] > div {
     font-size: 0.7rem !important;
     font-weight: 700 !important;
-    color: #64748b !important;
+    color: #94a3b8 !important;
     text-transform: uppercase;
     letter-spacing: 0.07em;
     white-space: nowrap;
@@ -86,7 +86,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 [data-testid="stMetricValue"] > div {
     font-size: 1.45rem !important;
     font-weight: 700 !important;
-    color: #0f172a !important;
+    color: #f1f5f9 !important;
     line-height: 1.15;
 }
 [data-testid="stMetricDelta"] > div {
@@ -95,27 +95,27 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 }
 
 /* ── Section headers ── */
-h1 { color: #0f172a !important; font-weight: 700 !important; font-size: 1.6rem !important; }
-h2 { color: #1e3a5f !important; font-weight: 600 !important; }
-h3 { color: #334155 !important; font-weight: 600 !important; }
+h1 { color: #f1f5f9 !important; font-weight: 700 !important; font-size: 1.6rem !important; }
+h2 { color: #e2e8f0 !important; font-weight: 600 !important; }
+h3 { color: #cbd5e1 !important; font-weight: 600 !important; }
 
 /* ── Tabs ── */
-.stTabs [data-baseweb="tab-list"]  { gap: 6px; border-bottom: 2px solid #e2e8f0; }
+.stTabs [data-baseweb="tab-list"]  { gap: 6px; border-bottom: 2px solid #334155; }
 .stTabs [data-baseweb="tab"]       { border-radius: 6px 6px 0 0; font-weight: 500; padding: 6px 22px; }
 
 /* ── Expander ── */
-details summary { font-weight: 600; color: #334155; }
+details summary { font-weight: 600; color: #cbd5e1; }
 
 /* ── Insight callout ── */
 .callout {
-    background: #f0f9ff;
+    background: rgba(37,99,235,0.15);
     border-left: 4px solid #2563eb;
     border-radius: 0 8px 8px 0;
     padding: 14px 18px;
     margin: 8px 0 16px;
 }
-.callout-title { font-weight: 700; font-size: 0.95rem; color: #1e3a5f; margin-bottom: 4px; }
-.callout-body  { color: #334155; font-size: 0.88rem; line-height: 1.55; }
+.callout-title { font-weight: 700; font-size: 0.95rem; color: #93c5fd; margin-bottom: 4px; }
+.callout-body  { color: #cbd5e1; font-size: 0.88rem; line-height: 1.55; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -281,14 +281,15 @@ def heatmap_fig(metric: str, low_is_good: bool = True, height: int = 270) -> go.
         showscale=False,
     ))
     fig.update_layout(
-        title=dict(text=metric, font=dict(size=13, color="#0f172a", weight="bold")),
+        template="plotly_dark",
+        title=dict(text=metric, font=dict(size=13, color="#e2e8f0", weight="bold")),
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="white",
-        font=dict(family="Inter, sans-serif", size=11, color="#334155"),
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, sans-serif", size=11, color="#94a3b8"),
         margin=dict(l=4, r=4, t=44, b=4),
-        xaxis=dict(side="top", tickfont=dict(size=10, color="#475569"), fixedrange=True),
-        yaxis=dict(tickfont=dict(size=10, color="#475569"), fixedrange=True),
+        xaxis=dict(side="top", tickfont=dict(size=10, color="#94a3b8"), fixedrange=True),
+        yaxis=dict(tickfont=dict(size=10, color="#94a3b8"), fixedrange=True),
     )
     return fig
 
@@ -304,27 +305,28 @@ def bar_fig(items: list, title: str, color: str, height: int = 280) -> go.Figure
         opacity=0.88,
         text=[f"  {v:.1f}%" for v in values],
         textposition="outside",
-        textfont=dict(size=11, color="#334155"),
+        textfont=dict(size=11, color="#cbd5e1"),
         cliponaxis=False,
     ))
     fig.update_layout(
-        title=dict(text=title, font=dict(size=12, color="#0f172a")),
+        template="plotly_dark",
+        title=dict(text=title, font=dict(size=12, color="#e2e8f0")),
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="white",
+        plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif"),
         margin=dict(l=4, r=80, t=44, b=4),
         xaxis=dict(
             title=None,
             range=[0, max_val * 1.35],
-            showgrid=True, gridcolor="#f1f5f9",
+            showgrid=True, gridcolor="#334155",
             zeroline=False, ticksuffix="%",
             tickfont=dict(size=10, color="#94a3b8"),
             fixedrange=True,
         ),
         yaxis=dict(
             showgrid=False,
-            tickfont=dict(size=11, color="#334155"),
+            tickfont=dict(size=11, color="#94a3b8"),
             fixedrange=True,
         ),
     )
@@ -336,16 +338,17 @@ def line_fig(dates, actual, predicted, model_name: str, horizon: int, height: in
     fig = go.Figure()
     fig.add_trace(go.Scatter(
         x=dates, y=actual, name="Actual USD-PHP",
-        line=dict(color="#0f172a", width=2),
+        line=dict(color="#e2e8f0", width=2),
     ))
     fig.add_trace(go.Scatter(
         x=dates, y=predicted, name=f"{model_name}",
         line=dict(color=color, width=2, dash="dash"),
     ))
     fig.update_layout(
+        template="plotly_dark",
         title=dict(
             text=f"{model_name}  ·  {horizon}-Day Horizon — Actual vs. Predicted",
-            font=dict(size=14, color="#0f172a"),
+            font=dict(size=14, color="#e2e8f0"),
         ),
         xaxis_title="Date",
         yaxis_title="USD-PHP Exchange Rate",
@@ -357,10 +360,10 @@ def line_fig(dates, actual, predicted, model_name: str, horizon: int, height: in
         ),
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="white",
-        font=dict(family="Inter, sans-serif", size=12, color="#334155"),
-        xaxis=dict(showgrid=True, gridcolor="#f1f5f9", zeroline=False),
-        yaxis=dict(showgrid=True, gridcolor="#f1f5f9", zeroline=False),
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, sans-serif", size=12, color="#94a3b8"),
+        xaxis=dict(showgrid=True, gridcolor="#334155", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="#334155", zeroline=False),
         margin=dict(l=10, r=10, t=56, b=50),
     )
     return fig
@@ -390,7 +393,7 @@ NAV_PAGES = {
 with st.sidebar:
     st.markdown("### 📈 USD-PHP Forecast")
     st.markdown(
-        "<p style='font-size:0.70rem;color:#94a3b8;line-height:1.45;margin-top:-8px'>"
+        "<p style='font-size:0.70rem;color:inherit;opacity:0.6;line-height:1.45;margin-top:-8px'>"
         "Comparative Analysis of N-BEATSx, TFT, & Ensemble Model for USD-PHP Forecasting"
         "</p>",
         unsafe_allow_html=True,
@@ -408,10 +411,10 @@ with st.sidebar:
     st.markdown("<span style='color:#94a3b8;font-size:0.75rem;font-weight:600;letter-spacing:0.08em'>MODEL COLORS</span>",
                 unsafe_allow_html=True)
     BADGES = {
-        "TFT":                  ("#2563eb", "#dbeafe"),
-        "N-BEATSx":             ("#ea580c", "#ffedd5"),
-        "Constrained Ensemble": ("#16a34a", "#dcfce7"),
-        "Naive Baseline":       ("#7c3aed", "#ede9fe"),
+        "TFT":                  ("#60a5fa", "rgba(37,99,235,0.2)"),
+        "N-BEATSx":             ("#fb923c", "rgba(234,88,12,0.2)"),
+        "Constrained Ensemble": ("#4ade80", "rgba(22,163,74,0.2)"),
+        "Naive Baseline":       ("#a78bfa", "rgba(124,58,237,0.2)"),
     }
     for model, (fg, bg) in BADGES.items():
         st.markdown(
@@ -486,15 +489,16 @@ if page == "Error Metrics":
         textposition="inside", textfont=dict(color="white", size=11, family="Inter"),
     )
     fig_ew.update_layout(
+        template="plotly_dark",
         barmode="stack",
         xaxis_title="Forecast Horizon", yaxis_title="Weight Allocation",
         legend=dict(orientation="h", y=1.12, bgcolor="rgba(0,0,0,0)", font=dict(size=12)),
         height=320,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="white",
-        font=dict(family="Inter, sans-serif", size=12, color="#334155"),
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, sans-serif", size=12, color="#94a3b8"),
         xaxis=dict(showgrid=False),
-        yaxis=dict(showgrid=True, gridcolor="#f1f5f9", tickformat=".0%"),
+        yaxis=dict(showgrid=True, gridcolor="#334155", tickformat=".0%"),
         margin=dict(l=10, r=10, t=50, b=10),
     )
     st.plotly_chart(fig_ew, use_container_width=True)
@@ -541,9 +545,9 @@ elif page == "Feature Importance":
 
     with col_nb:
         st.markdown(
-            f'<div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:8px;'
+            f'<div style="background:rgba(234,88,12,0.12);border:1.5px solid rgba(234,88,12,0.4);border-radius:8px;'
             f'padding:6px 14px;display:inline-block;margin-bottom:8px">'
-            f'<span style="color:#c2410c;font-weight:700;font-size:0.82rem">● N-BEATSx — LOFO Importance</span>'
+            f'<span style="color:#fb923c;font-weight:700;font-size:0.82rem">● N-BEATSx — LOFO Importance</span>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -555,9 +559,9 @@ elif page == "Feature Importance":
 
     with col_tft:
         st.markdown(
-            f'<div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:8px;'
+            f'<div style="background:rgba(37,99,235,0.12);border:1.5px solid rgba(37,99,235,0.4);border-radius:8px;'
             f'padding:6px 14px;display:inline-block;margin-bottom:8px">'
-            f'<span style="color:#1d4ed8;font-weight:700;font-size:0.82rem">● TFT — Variable Selection Network</span>'
+            f'<span style="color:#60a5fa;font-weight:700;font-size:0.82rem">● TFT — Variable Selection Network</span>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -703,13 +707,13 @@ elif page == "Line Plots":
         fig3.add_trace(go.Scatter(
             x=dates, y=actual,
             name="Full Actual (preview)",
-            line=dict(color="rgba(15,23,42,0.08)", width=1),
+            line=dict(color="rgba(241,245,249,0.1)", width=1),
             hoverinfo="skip", showlegend=True,
         ))
         fig3.add_trace(go.Scatter(
             x=dates[:end], y=actual[:end],
             name="Actual USD-PHP",
-            line=dict(color="#0f172a", width=2.5),
+            line=dict(color="#e2e8f0", width=2.5),
         ))
         fig3.add_trace(go.Scatter(
             x=dates[:end], y=predicted[:end],
@@ -723,9 +727,10 @@ elif page == "Line Plots":
             showlegend=False, hoverinfo="skip",
         ))
         fig3.update_layout(
+            template="plotly_dark",
             title=dict(
                 text=f"{model_choice}  ·  {h_choice}-Day  ·  {cur_date}",
-                font=dict(size=14, color="#0f172a"),
+                font=dict(size=14, color="#e2e8f0"),
             ),
             xaxis_title="Date",
             yaxis_title="USD-PHP Exchange Rate",
@@ -736,10 +741,10 @@ elif page == "Line Plots":
             ),
             height=460,
             paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="white",
-            font=dict(family="Inter, sans-serif", size=12, color="#334155"),
-            xaxis=dict(showgrid=True, gridcolor="#f1f5f9", zeroline=False),
-            yaxis=dict(showgrid=True, gridcolor="#f1f5f9", zeroline=False),
+            plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(family="Inter, sans-serif", size=12, color="#94a3b8"),
+            xaxis=dict(showgrid=True, gridcolor="#334155", zeroline=False),
+            yaxis=dict(showgrid=True, gridcolor="#334155", zeroline=False),
             margin=dict(l=10, r=10, t=56, b=60),
         )
         st.plotly_chart(fig3, use_container_width=True)
