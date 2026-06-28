@@ -36,14 +36,8 @@ section[data-testid="stSidebar"] {
     background: #0f172a;
     padding-top: 1rem;
 }
-section[data-testid="stSidebar"] p,
-section[data-testid="stSidebar"] span,
-section[data-testid="stSidebar"] label,
-section[data-testid="stSidebar"] div  { color: #cbd5e1 !important; }
+section[data-testid="stSidebar"] *     { color: #f1f5f9 !important; }
 section[data-testid="stSidebar"] hr   { border-color: #1e293b !important; }
-section[data-testid="stSidebar"] h1,
-section[data-testid="stSidebar"] h2,
-section[data-testid="stSidebar"] h3   { color: #f1f5f9 !important; }
 
 /* Sidebar nav buttons */
 section[data-testid="stSidebar"] .stButton > button {
@@ -395,8 +389,12 @@ NAV_PAGES = {
 
 with st.sidebar:
     st.markdown("### 📈 USD-PHP Forecast")
-    st.markdown("<span style='color:#94a3b8;font-size:0.82rem'>Thesis Defense · 2025</span>",
-                unsafe_allow_html=True)
+    st.markdown(
+        "<p style='font-size:0.70rem;color:#94a3b8;line-height:1.45;margin-top:-8px'>"
+        "Comparative Analysis of N-BEATSx, TFT, & Ensemble Model for USD-PHP Forecasting"
+        "</p>",
+        unsafe_allow_html=True,
+    )
     st.divider()
     st.markdown("<span style='color:#94a3b8;font-size:0.75rem;font-weight:600;letter-spacing:0.08em'>NAVIGATION</span>",
                 unsafe_allow_html=True)
@@ -433,10 +431,10 @@ page = st.session_state.page
 # PAGE 1 — Error Metrics
 # ═════════════════════════════════════════════════════════════════════════════
 if page == "Error Metrics":
-    st.markdown("## 4.1.1 · Comparative Analysis of Error Metrics")
+    st.markdown("## Comparative Analysis of Error Metrics")
     st.markdown(
-        "Performance heatmaps across **4 models × 6 forecasting horizons**. "
-        "&nbsp; 🟢 Green = better &nbsp;&nbsp; 🔴 Red = worse"
+        "Four evaluation metrics — **MAE**, **MSE**, **MAPE**, and **R²** — visualized as heatmaps "
+        "across 4 models × 6 forecasting horizons. &nbsp; 🟢 Green = better &nbsp;&nbsp; 🔴 Red = worse"
     )
     st.divider()
 
@@ -516,7 +514,7 @@ if page == "Error Metrics":
 # PAGE 2 — Feature Importance
 # ═════════════════════════════════════════════════════════════════════════════
 elif page == "Feature Importance":
-    st.markdown("## 4.1.2 · Comparative Analysis of Feature Importance")
+    st.markdown("## Comparative Analysis of Feature Importance")
     st.markdown(
         "N-BEATSx **LOFO** ablation scores vs. TFT **Variable Selection Network** weights. "
         "Slide the horizon to trace how each model's economic logic evolves over time."
